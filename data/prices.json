@@ -37,10 +37,10 @@
     },
     {
       "year": "2026",
-      "avg_price": 86.73,
+      "avg_price": 86.74,
       "max_price": 99.69,
       "min_price": 72.5,
-      "total_volume": 230494218.0
+      "total_volume": 232527537.0
     }
   ],
   "korea_krw": [
@@ -279,7 +279,7 @@
     },
     {
       "year": "2026",
-      "avg_price": 76.25,
+      "avg_price": 76.27,
       "max_price": 86.63,
       "min_price": 59.97,
       "phase": "Phase 4"
@@ -291,8 +291,8 @@
     "EUR_USD": 1.1
   },
   "as_of": {
-    "china": "2026-12-02",
+    "china": "2026-12-03",
     "korea": "2026-11-30",
-    "eu": "2026-12-02"
+    "eu": "2026-12-03"
   }
 }
