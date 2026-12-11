@@ -1,0 +1,24 @@
+# 公開原則: dashboard公開に必要な最低限のみ (2026-05-22)
+# README.md以外のMDファイルは非公開
+*.md
+!README.md
+# 内部設定・作業用DB (非公開)
+.security-allowlist.json
+scripts/run_morning_pipeline.bat
+logs/
+data/*.db
+# 標準
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+*-worktrees/
+config/local_paths.json
+# design-sync (claude.ai/design 同期) — 生成物・作業ファイルのみ除外
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules
+node_modules/
+design-system/dist/
