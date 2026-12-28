@@ -6,8 +6,8 @@ mutate any DB. Backfill itself is done by re-running the collectors (which inser
 any missing dates the source still exposes); this checker makes any remaining
 hole VISIBLE so a silently-skipped/crashed cycle can never hide a permanent loss.
 
-Uses market_holidays_2026.json to know which days SHOULD have data, so weekends
-and holidays are never mis-flagged as gaps. Chinese (CEA/CCER) and Korean (KAU)
+Uses the market_holidays_YYYY.json calendars (all years found, see holiday_calendar.py)
+to know which days SHOULD have data, so weekends and holidays are never mis-flagged as gaps. Chinese (CEA/CCER) and Korean (KAU)
 calendars differ (e.g. 2026-06-19 Dragon Boat: closed in CN, open in KR), so each
 market is checked against its own calendar.
 
@@ -18,7 +18,8 @@ Gap classification (avoids false alarms from publication lag):
                      Usually source publication lag / a not-yet-run cycle; will
                      fill on the next successful collection. Informational.
 
-Exit code: 0 = no interior gaps (clean). 1 = interior gap found (needs attention).
+Exit code: 0 = no interior gaps (clean). 1 = interior gap found (needs attention),
+or no calendar file for the year of the run (CALENDAR-MISSING; no gaps are listed).
 
 Usage:
   python carbon_gap_check.py                 # check all markets, default 45-day window
@@ -27,10 +28,10 @@ Usage:
 """
 import argparse
 import datetime
-import json
 import sqlite3
 import sys
 
+import holiday_calendar
 from local_paths import require
 
 HOLIDAYS = require("holidays_json")
@@ -53,7 +54,7 @@ def load_closures(path):
     closure when only the 2026 calendar is loaded) cannot be judged and must
     not be mis-flagged as gaps.
     """
-    cal = json.load(open(path, encoding="utf-8"))
+    cal, _years = holiday_calendar.load(path)
     china = set()
     for c in cal["china"]["closures"]:
         a, b = c["range"]
@@ -146,6 +147,12 @@ def fmt(days):
 
 def run(lookback, today=None):
     today = today or datetime.date.today()
+    _cal, years = holiday_calendar.load(HOLIDAYS)
+    if today.year not in years:
+        print(f"=== carbon_gap_check  (today={today}, lookback={lookback}d) ===")
+        print("-" * 60)
+        print(f"RESULT: ATTENTION -> {holiday_calendar.missing_message(today.year)}")
+        return 1
     china, korea, cal_start = load_closures(HOLIDAYS)
     markets = [
         ("CEA  ", CHINA_DB, "SELECT date FROM cea_daily", china),

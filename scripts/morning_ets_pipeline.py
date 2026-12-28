@@ -38,7 +38,6 @@
 Usage: python scripts/morning_ets_pipeline.py [--date YYYY-MM-DD]  (省略時=今日)
 """
 import argparse
-import json
 import os
 import re
 import subprocess
@@ -47,6 +46,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import holiday_calendar
 from local_paths import require
 
 ROOT = str(Path(__file__).resolve().parent.parent)
@@ -81,7 +81,7 @@ GIT_REPOS = [
 # ため機械実行の時点では必ずこの状態=正常)。2以上=前日以前の分も着地しておらず放置されている。
 LANDING_LAG_ALERT_DAYS = 2
 
-# gap検知対象(GXを除く)。market値は ets_market_meta 準拠。holiday_keyはmarket_holidays_2026.jsonのtopキー。
+# gap検知対象(GXを除く)。market値は ets_market_meta 準拠。holiday_keyはmarket_holidays_YYYY.jsonのtopキー(holiday_calendar.pyが全年分を読む)。
 GAP_CHECK_MARKETS = [
     ("CEA", "china"),
     ("CCER", "china"),
@@ -541,11 +541,6 @@ def write_alert_file(status, target_date, all_alerts):
         print(f"[WARN] alertファイル書出失敗(継続): {e}", file=sys.stderr)
 
 
-def load_holidays():
-    with open(HOLIDAYS_PATH, encoding="utf-8") as f:
-        return json.load(f)
-
-
 def is_holiday(holidays, key, iso_date):
     dt = datetime.strptime(iso_date, "%Y-%m-%d")
     if dt.weekday() >= 5:  # Sat/Sun
@@ -574,7 +569,10 @@ def most_recent_business_day(holidays, key, target_date):
 
 
 def check_gaps(target_date):
-    holidays = load_holidays()
+    holidays, years = holiday_calendar.load(HOLIDAYS_PATH)
+    year = int(target_date[:4])
+    if year not in years:  # reported once here; check_recent_coverage stays quiet for that year
+        return [holiday_calendar.missing_message(year)]
     conn = sqlite3.connect(SMART)
     alerts = []
     for market, holiday_key in GAP_CHECK_MARKETS:
@@ -610,7 +608,9 @@ def check_recent_coverage(target_date, window_days=COVERAGE_WINDOW_DAYS):
     行が無い日を市場別休日カレンダーで判定して列挙する。CEA等の既に原因調査・分類済みの
     大きなhistorical gapはwindow外(60日超前)のため対象外=毎朝の再アラート化を回避。
     """
-    holidays = load_holidays()
+    holidays, years = holiday_calendar.load(HOLIDAYS_PATH)
+    if int(target_date[:4]) not in years:  # check_gaps reports the missing calendar
+        return []
     window_start = (datetime.strptime(target_date, "%Y-%m-%d") - timedelta(days=window_days)).strftime("%Y-%m-%d")
     conn = sqlite3.connect(SMART)
     alerts = []
@@ -843,7 +843,7 @@ def main():
         for a in alerts:
             print(f"  - {a}")
     else:
-        print("gap check: no anomaly (CEA/CCER/KAU/EUA vs market_holidays_2026.json)")
+        print("gap check: no anomaly (CEA/CCER/KAU/EUA vs market_holidays_YYYY.json)")
     if coverage_alerts:
         print(f"[COVERAGE ALERTS] (直近{COVERAGE_WINDOW_DAYS}日内の欠落)")
         for a in coverage_alerts:
