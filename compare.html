@@ -107,7 +107,7 @@ const VALUE_I18N = {
   '3,680 (2026)': { ja: '3,680（2026年）', ko: '3,680개(2026년)', zh: '3,680家（2026年）' },
   '772 (Phase 4, 2026-30)': { ja: '772（第4次・2026〜30年）', ko: '772개(제4차, 2026~2030년)', zh: '772家（第四期，2026—2030年）' },
   '12,500+ (2025)': { ja: '12,500超（2025年）', ko: '12,500개 초과(2025년)', zh: '超过12,500家（2025年）' },
-  'Nearly 60% of GHG (est.)': { ja: 'GHG の60%近く（見込み）', ko: 'GHG의 60% 가까이(전망)', zh: 'GHG的近60%（预计）' },
+  '~62% of GHG (FY2026 filings)': { ja: 'GHG の約62%（2026年度の届出）', ko: 'GHG의 약 62%(2026년도 신고)', zh: 'GHG的约62%（2026财年申报）' },
   '2026 (trial from 2023)': { ja: '2026（試行は2023〜）', ko: '2026(시범 2023~)', zh: '2026（2023年起试行）' },
   'Absolute': { ja: '絶対量', ko: '절대량', zh: '绝对量' },
   'Intensity-based': { ja: '強度基準', ko: '강도 기반', zh: '强度基准' },
@@ -116,7 +116,7 @@ const VALUE_I18N = {
   '~78% of GHG (2023)': { ja: 'GHG の約78%（2023年）', ko: 'GHG의 약 78%(2023년)', zh: 'GHG的约78%（2023年）' },
   '65%+ of CO2 (4 sectors)': { ja: 'CO2 の65%以上（4業種）', ko: 'CO2의 65% 이상(4개 업종)', zh: 'CO2的65%以上（4个行业）' },
   'No market yet (FY2026 band ¥1,700-4,300/t)': { ja: '市場は未開設（2026年度の上下限 1,700〜4,300円/t）', ko: '시장 미개설(2026년도 상·하한 1,700~4,300엔/t)', zh: '市场尚未开设（2026财年价格区间1,700—4,300日元/吨）' },
-  '300-400 (est.)': { ja: '300〜400社（見込み）', ko: '300~400개사(전망)', zh: '300—400家（预计）' },
+  '262 (FY2026)': { ja: '262者（2026年度）', ko: '262개사(2026년도)', zh: '262家（2026财年）' },
   '0% (100% free)': { ja: '0%（100%無償）', ko: '0%(100% 무상)', zh: '0%（100%免费）' },
   '0% (power: from FY2033)': { ja: '0%（発電は2033年度〜）', ko: '0%(발전 2033년도~)', zh: '0%（发电自2033财年起）' },
   'BM + Auction': { ja: 'BM＋オークション', ko: 'BM+경매', zh: '基准法+拍卖' },
@@ -156,7 +156,7 @@ function priceCell(country, fixed) {
 }
 
 // <footnote>
-const COMPARE_FOOTNOTE = {"en": "Coverage is not on one basis: China = share of CO2, others = share of GHG; Korea includes indirect emissions (electricity, heat). In the chart, the auction axis is the share of all allowances in the current phase, and system age counts from the start of each system (for China, the national market in 2021; for Japan, the voluntary phase in FY2023).", "ja": "対象の割合の物差しは国で違う。中国は CO2、ほかは GHG に対する割合。韓国は電気・熱の間接排出を含む。図の競売の軸は、今の期の枠の全体に対する割合。制度年齢は各制度の始まりから数える（中国は2021年の全国市場、日本は2023年度の自主参加の段階から）。", "ko": "적용 비율의 기준은 나라마다 다름. 중국은 CO2, 나머지는 GHG 대비. 한국은 전력·열의 간접배출 포함. 그림의 경매 축은 현 계획기간 배출권 전체에 대한 비율. 제도 연령은 각 제도의 시작부터 셈(중국은 2021년 전국 시장, 일본은 2023년도 자율 참여 단계부터).", "zh": "覆盖比例口径不一：中国为占CO2的比例，其他为占GHG的比例；韩国含电力、热力间接排放。图中拍卖轴为占本阶段全部配额的比例，制度年龄自各制度启动起计算（中国自2021年全国市场起，日本自2023财年自愿阶段起）。"};
+const COMPARE_FOOTNOTE = {"en": "Coverage is not on one basis: China = share of CO2, others = share of GHG; Korea includes indirect emissions (electricity, heat). Japan's coverage and entity count come from the FY2026 filings compiled by the Ministry of Economy, Trade and Industry (25 December 2026). In the chart, the auction axis is the share of all allowances in the current phase, and system age counts from the start of each system (for China, the national market in 2021; for Japan, the voluntary phase in FY2023).", "ja": "対象の割合の物差しは国で違う。中国は CO2、ほかは GHG に対する割合。韓国は電気・熱の間接排出を含む。日本の対象の数と割合は、2026年度の届出の集計（経済産業省・2026年12月25日）による。図の競売の軸は、今の期の枠の全体に対する割合。制度年齢は各制度の始まりから数える（中国は2021年の全国市場、日本は2023年度の自主参加の段階から）。", "ko": "적용 비율의 기준은 나라마다 다름. 중국은 CO2, 나머지는 GHG 대비. 한국은 전력·열의 간접배출 포함. 일본의 대상 수와 적용 비율은 2026년도 신고 집계(경제산업성, 2026년 12월 25일)에 따름. 그림의 경매 축은 현 계획기간 배출권 전체에 대한 비율. 제도 연령은 각 제도의 시작부터 셈(중국은 2021년 전국 시장, 일본은 2023년도 자율 참여 단계부터).", "zh": "覆盖比例口径不一：中国为占CO2的比例，其他为占GHG的比例；韩国含电力、热力间接排放。日本的企业数和覆盖比例依据2026财年申报的汇总（经济产业省，2026年12月25日）。图中拍卖轴为占本阶段全部配额的比例，制度年龄自各制度启动起计算（中国自2021年全国市场起，日本自2023财年自愿阶段起）。"};
 function renderFootnote() {
   const el = document.getElementById('compare-footnote');
   const text = COMPARE_FOOTNOTE[getLang()] || COMPARE_FOOTNOTE.en || '';

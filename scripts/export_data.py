@@ -56,15 +56,15 @@ def export_systems(conn):
         "EU":    [100, 37, 57, 100],
         "Korea": [None, 78, 11, 52],   # 価格水準は描画時に prices.json から計算(固定値を書かない)
         "China": [None, 65,  0, 24],
-        "Japan": [0,   60,  0, 14]
+        "Japan": [0,   62,  0, 14]
     }
     # Comparison table: 14 metrics × 4 countries
     table = [
         {"EU": "EU-ETS",          "Korea": "K-ETS",          "China": "China-ETS",        "Japan": "GX-ETS"},
         {"EU": "2005",            "Korea": "2015",           "China": "2021",             "Japan": "2026 (trial from 2023)"},
         {"EU": "—",              "Korea": "—",             "China": "—",                "Japan": "No market yet (FY2026 band ¥1,700-4,300/t)"},   # 価格は描画時に prices.json から
-        {"EU": "~37% of GHG (2025)",     "Korea": "~78% of GHG (2023)",    "China": "65%+ of CO2 (4 sectors)","Japan": "Nearly 60% of GHG (est.)"},
-        {"EU": "12,500+ (2025)",         "Korea": "772 (Phase 4, 2026-30)",           "China": "3,680 (2026)",           "Japan": "300-400 (est.)"},
+        {"EU": "~37% of GHG (2025)",     "Korea": "~78% of GHG (2023)",    "China": "65%+ of CO2 (4 sectors)","Japan": "~62% of GHG (FY2026 filings)"},
+        {"EU": "12,500+ (2025)",         "Korea": "772 (Phase 4, 2026-30)",           "China": "3,680 (2026)",           "Japan": "262 (FY2026)"},
         {"EU": "Absolute",        "Korea": "Absolute",       "China": "Intensity-based",  "Japan": "Bottom-up (no total cap)"},
         {"EU": "Up to 57% (2021-30)",            "Korea": "15% (2026; power 50% by 2030), 0% for leakage-exposed",           "China": "0% (100% free)",   "Japan": "0% (power: from FY2033)"},
         {"EU": "BM + Auction",    "Korea": "GF + BM + Auction","China": "BM (power) + intensity coeff. (steel, cement, aluminium)",   "Japan": "Free: BM + GF"},
