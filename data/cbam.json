@@ -14,7 +14,7 @@
     "id": 2,
     "event_date": "2013-01-01",
     "event_type": "フェーズ3開始",
-    "description": "EU全体単一Cap。発電100%有償化",
+    "description": "EU全体の単一の上限（Cap）。競売が原則になり、発電は全量が有償（8か国は一時的な例外）",
     "affected_sectors": "全業種",
     "impact_level": "high",
     "korea_impact": null,
@@ -36,7 +36,7 @@
     "id": 4,
     "event_date": "2021-01-01",
     "event_type": "フェーズ4開始",
-    "description": "LRF強化、-55%目標整合",
+    "description": "上限の減り方が速くなる。LRF（線形削減係数）は2021年から年2.2%、-55%目標に合わせて2024〜27年は4.3%、2028年からは4.4%",
     "affected_sectors": "全業種",
     "impact_level": "high",
     "korea_impact": null,
@@ -63,13 +63,13 @@
     "impact_level": "high",
     "korea_impact": "報告義務。韓国ETS方式でほぼ対応可",
     "china_impact": "中国企業にも報告義務",
-    "notes": "#1624 ガイドライン"
+    "notes": null
   },
   {
     "id": 7,
     "event_date": "2025-01-01",
     "event_type": "EU算定方式必須化",
-    "description": "CBAM報告でEU算定方式のみ認定（デフォルト値使用不可）",
+    "description": "CBAM報告はEUの算定方式で行う（複雑な製品は、内包排出量の20%まで推計値を使える）。2026年からは既定値も再び使える",
     "affected_sectors": "6品目",
     "impact_level": "medium",
     "korea_impact": "算定方式の調整必要",
@@ -80,18 +80,18 @@
     "id": 8,
     "event_date": "2026-01-01",
     "event_type": "CBAM本格施行",
-    "description": "CBAM本格開始。CBAM証明書購入義務。無償割当削減開始(2.5%/年)",
+    "description": "CBAM本格開始。輸入者はCBAM証明書を提出する（販売は2027年2月1日から、初回の期限は2027年9月30日）。無償割当は段階的に減る: 2026年2.5%、2030年48.5%、2034年から100%",
     "affected_sectors": "6品目",
     "impact_level": "critical",
-    "korea_impact": "鉄鋼業界: 年間1,910億ウォン(BAU)",
+    "korea_impact": "EU向けの鉄鋼の輸出に影響（2022年は317万トン）",
     "china_impact": "鋼鉄・アルミ・セメント輸出に影響",
-    "notes": "#1625 30文書統合分析"
+    "notes": null
   },
   {
     "id": 9,
-    "event_date": "2027-01-01",
+    "event_date": "2028-01-01",
     "event_type": "ETS2開始",
-    "description": "ETS2（建物・道路交通）開始",
+    "description": "ETS2（建物・道路交通）開始。規則(EU) 2026/667で2027年から2028年に延期",
     "affected_sectors": "建物・交通",
     "impact_level": "high",
     "korea_impact": null,
@@ -102,12 +102,12 @@
     "id": 10,
     "event_date": "2034-01-01",
     "event_type": "CBAM完全施行",
-    "description": "CBAM対象業種の無償割当100%廃止。完全有償化",
+    "description": "今の法では、CBAM対象業種の無償割当が終わる。欧州委員会の2026年7月の案（未採択）は、一部を2037年末まで延ばす",
     "affected_sectors": "6品目",
     "impact_level": "critical",
     "korea_impact": "韓国鉄鋼: EU-ETS価格との差額全額負担",
-    "china_impact": "中国3業種: EU-ETS価格全額負担",
-    "notes": "#949 Section 9.1"
+    "china_impact": "中国3業種: EU-ETS価格との差額を負担（中国で払った炭素価格は、還付などを除いて差し引ける）",
+    "notes": null
   },
   {
     "id": 11,

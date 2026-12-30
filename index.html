@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETS Convergence Dashboard</title>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-<script src="shared.js?v=15"></script>
+<script src="shared.js?v=16"></script>
 </head>
 <body>
 <script>initPage('index');</script>
@@ -62,10 +62,10 @@ let PRICES = null;
 
 // === KPI CARDS ===
 const KPI = [
-  { country: 'EU', flag: '\u{1F1EA}\u{1F1FA}', key: 'eu_eur', coverage: '40%', entities: '~11,000', since: '2005', color: THEME.countries.EU },
-  { country: 'Korea', flag: '\u{1F1F0}\u{1F1F7}', key: 'korea_krw', coverage: '68%', entities: '~680', since: '2015', color: THEME.countries.Korea },
-  { country: 'China', flag: '\u{1F1E8}\u{1F1F3}', key: 'china_cny', coverage: '60%', entities: '~3,500', since: '2021', color: THEME.countries.China },
-  { country: 'Japan', flag: '\u{1F1EF}\u{1F1F5}', price: 'GX-ETS', priceUsdKey: 'phase2From2026', priceYear: '', coverage: '60%*', entities: '~747 / ~300-400**', since: '2023', color: THEME.countries.Japan },
+  { country: 'EU', flag: '\u{1F1EA}\u{1F1FA}', key: 'eu_eur', coverage: '37%', entities: '12,500+', since: '2005', color: THEME.countries.EU },
+  { country: 'Korea', flag: '\u{1F1F0}\u{1F1F7}', key: 'korea_krw', coverage: '78%', entities: '772', since: '2015', color: THEME.countries.Korea },
+  { country: 'China', flag: '\u{1F1E8}\u{1F1F3}', key: 'china_cny', coverage: '65%+ (CO2)', entities: '3,680', since: '2021', color: THEME.countries.China },
+  { country: 'Japan', flag: '\u{1F1EF}\u{1F1F5}', price: 'GX-ETS', priceUsdKey: 'phase2From2026', priceYear: '', coverage: '~60%', entities: '~300-400', since: '2026', color: THEME.countries.Japan },
 ];
 
 // 価格欄: EU・Korea・China は data/prices.json の当年行から(key を持つ市場)。取れない時は「—」で、下の行は出さない

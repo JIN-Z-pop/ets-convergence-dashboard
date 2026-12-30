@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBAM Impact Timeline</title>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-<script src="shared.js?v=15"></script>
+<script src="shared.js?v=16"></script>
 </head>
 <body>
 <script>initPage('cbam');</script>
@@ -43,13 +43,13 @@
 .world-asia { background:#ed893611; border-color:#ed893644; }
 .world-box h4 { margin-bottom:12px; font-size:1em; }
 .world-box ul { list-style:none; padding:0; font-size:0.85em; line-height:2; color:#a0aec0; }
-.world-box li::before { content:'\u25B8 '; }
+.world-box li::before { content:'▸ '; }
 .convergence-arrow { text-align:center; font-size:1.8em; color:#63b3ed; padding:10px; align-self:center; }
 
 @media (max-width:768px) {
   .timeline::before { left:20px; }
   .tl-item, .tl-item:nth-child(odd) { flex-direction:column; padding-left:40px; }
-  .tl-content, .tl-item:nth-child(odd) .tl-content { width:100%; margin:0; text-align:left; }
+  .tl-content, .tl-item:nth-child(odd) .tl-content, .tl-item:nth-child(even) .tl-content { width:100%; margin:0; text-align:left; }
   .tl-dot { left:20px; }
 }
 </style>
@@ -67,57 +67,57 @@ const TWO_WORLDS = {
   en: {
     eu: [
       'Absolute cap (declining annually)',
-      '43%+ auctioning (rising to 100% for CBAM sectors)',
+      'Up to 57% auctioned (free allocation for CBAM sectors due to end in 2034)',
       'CBAM forces carbon cost on imports',
-      '\u20AC100/t penalty + next-year obligation'
+      '€135/t penalty (2025) + shortfall due next year'
     ],
     asia: [
-      'Intensity-based (China) or mixed cap',
-      '0-10% auctioning (mostly free)',
+      'Benchmarks per unit of output (China), absolute cap (Korea), no fixed total cap (Japan)',
+      '0-15% auctioning (2026, mostly free)',
       'CBAM creates price gap exposure',
-      'Lighter penalties (improving)'
+      'Penalties tied to market or ceiling prices'
     ]
   },
   ja: {
     eu: [
       '\u7D76\u5BFE\u91CF\u30AD\u30E3\u30C3\u30D7\uFF08\u5E74\u6B21\u3067\u6E1B\u5C11\uFF09',
-      '43%\u4EE5\u4E0A\u304C\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\uFF08CBAM\u30BB\u30AF\u30BF\u30FC\u306F100%\u3078\uFF09',
+      '最大57%を競売（CBAM対象業種の無償割当は2034年に終了予定）',
       'CBAM\u304C\u8F38\u5165\u54C1\u306B\u70AD\u7D20\u30B3\u30B9\u30C8\u3092\u5F37\u5236',
-      '\u20AC100/t\u7F70\u91D1\uFF0B\u7FCC\u5E74\u7FA9\u52D9'
+      '€135/tの罰金（2025年分）＋不足分は翌年に提出'
     ],
     asia: [
-      '\u5F37\u5EA6\u30D9\u30FC\u30B9\uFF08\u4E2D\u56FD\uFF09\u307E\u305F\u306F\u6DF7\u5408\u30AD\u30E3\u30C3\u30D7',
-      '0-10%\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\uFF08\u307B\u307C\u7121\u511F\uFF09',
+      '生産量当たりの基準値（中国）・総量の上限（韓国）・総量の上限なし（日本）',
+      '競売は0〜15%（2026年・ほぼ無償）',
       'CBAM\u304C\u4FA1\u683C\u5DEE\u30EA\u30B9\u30AF\u3092\u751F\u3080',
-      '\u8EFD\u3044\u7F70\u5247\uFF08\u6539\u5584\u4E2D\uFF09'
+      '市場価格や上限価格に連動する罰則'
     ]
   },
   ko: {
     eu: [
       '\uC808\uB300\uB7C9 \uC0C1\uD55C (\uB9E4\uB144 \uAC10\uC18C)',
-      '43% \uC774\uC0C1 \uACBD\uB9E4 (CBAM \uBD80\uBB38\uC740 100%\uAE4C\uC9C0)',
+      '최대 57% 경매 (CBAM 업종 무상할당은 2034년 종료 예정)',
       'CBAM\uC774 \uC218\uC785\uD488\uC5D0 \uD0C4\uC18C \uBE44\uC6A9 \uBD80\uACFC',
-      '\u20AC100/t \uBC8C\uAE08 + \uCC28\uB144 \uC758\uBB34'
+      '€135/t 벌과금(2025년분) + 부족분 다음 해 제출'
     ],
     asia: [
-      '\uAC15\uB3C4 \uAE30\uBC18(\uC911\uAD6D) \uB610\uB294 \uD63C\uD569 \uC0C1\uD55C',
-      '0-10% \uACBD\uB9E4 (\uB300\uBD80\uBD84 \uBB34\uC0C1)',
+      '생산량당 기준값(중국)·총량 상한(한국)·총량 상한 없음(일본)',
+      '0~15% 경매 (2026년, 대부분 무상)',
       'CBAM\uC774 \uAC00\uACA9 \uACA9\uCC28 \uB178\uCD9C \uBC1C\uC0DD',
-      '\uAC00\uBCBC\uC6B4 \uBC8C\uCE59 (\uAC1C\uC120 \uC911)'
+      '시장가격·상한가격에 연동된 벌칙'
     ]
   },
   zh: {
     eu: [
       '\u7EDD\u5BF9\u603B\u91CF\u4E0A\u9650\uFF08\u9010\u5E74\u9012\u51CF\uFF09',
-      '43%\u4EE5\u4E0A\u62CD\u5356\uFF08CBAM\u90E8\u95E8\u5347\u81F3100%\uFF09',
+      '最多拍卖57%（CBAM行业免费配额计划2034年结束）',
       'CBAM\u5BF9\u8FDB\u53E3\u5546\u54C1\u5F81\u6536\u78B3\u6210\u672C',
-      '\u20AC100/t\u7F5A\u91D1 + \u6B21\u5E74\u4E49\u52A1'
+      '罚款€135/吨（2025年度）+ 不足部分次年补缴'
     ],
     asia: [
-      '\u5F3A\u5EA6\u63A7\u5236\uFF08\u4E2D\u56FD\uFF09\u6216\u6DF7\u5408\u4E0A\u9650',
-      '0-10%\u62CD\u5356\uFF08\u4EE5\u514D\u8D39\u4E3A\u4E3B\uFF09',
+      '按产出的基准值（中国）、总量上限（韩国）、不设总量上限（日本）',
+      '拍卖0—15%（2026年，以免费为主）',
       'CBAM\u4EA7\u751F\u4EF7\u683C\u5DEE\u8DDD\u98CE\u9669',
-      '\u8F83\u8F7B\u5904\u7F5A\uFF08\u6539\u5584\u4E2D\uFF09'
+      '与市场价或上限价挂钩的处罚'
     ]
   }
 };
@@ -131,9 +131,9 @@ const CBAM_I18N = {
     zh: { type: "ETS启动", desc: "EU-ETS第一阶段启动，全球首个大规模碳市场" }
   },
   2: {
-    en: { type: "Phase 3 begins", desc: "Single EU-wide cap; 100% auctioning for power generation" },
-    ko: { type: "3단계 개시", desc: "EU 전체 단일 배출총량(Cap). 발전 부문 100% 유상할당" },
-    zh: { type: "第三阶段启动", desc: "欧盟统一总量上限，发电行业100%有偿分配" }
+    en: { type: "Phase 3 begins", desc: "Single EU-wide cap; auctioning becomes the general rule, with full auctioning for power (temporary exception in 8 member states)" },
+    ko: { type: "3단계 개시", desc: "EU 전체 단일 배출총량(Cap). 경매가 원칙이 되고 발전은 전량 유상할당(8개 회원국은 한시적 예외)" },
+    zh: { type: "第三阶段启动", desc: "欧盟统一总量上限，拍卖成为原则，发电行业全部有偿分配（8个成员国有临时例外）" }
   },
   3: {
     en: { type: "MSR activated", desc: "Market Stability Reserve (MSR) starts; surplus allowances absorbed automatically" },
@@ -141,9 +141,9 @@ const CBAM_I18N = {
     zh: { type: "MSR启动", desc: "市场稳定储备机制(MSR)启动，自动吸收过剩配额" }
   },
   4: {
-    en: { type: "Phase 4 begins", desc: "Steeper linear reduction factor (LRF), aligned with the -55% target" },
-    ko: { type: "4단계 개시", desc: "선형감축계수(LRF) 강화, -55% 목표와 정합" },
-    zh: { type: "第四阶段启动", desc: "线性减排系数(LRF)加严，与-55%目标对齐" }
+    en: { type: "Phase 4 begins", desc: "The cap falls faster: the linear reduction factor (LRF) is 2.2% a year from 2021, then 4.3% for 2024-27 and 4.4% from 2028 to match the -55% target" },
+    ko: { type: "4단계 개시", desc: "배출총량 감소가 빨라짐. 선형감축계수(LRF)는 2021년부터 연 2.2%, -55% 목표에 맞춰 2024~27년 4.3%, 2028년부터 4.4%" },
+    zh: { type: "第四阶段启动", desc: "总量下降加快：线性减排系数(LRF)自2021年起为每年2.2%，为与-55%目标对齐，2024—27年为4.3%，2028年起为4.4%" }
   },
   5: {
     en: { type: "Fit for 55", desc: "European Commission proposes the \"Fit for 55\" package, including CBAM",
@@ -163,35 +163,35 @@ const CBAM_I18N = {
           kr: "报告义务，K-ETS方法基本可满足", cn: "中国企业同样承担报告义务" }
   },
   7: {
-    en: { type: "EU calculation method becomes mandatory", desc: "Only the EU calculation method is accepted for CBAM reports (default values no longer allowed)",
+    en: { type: "EU calculation method becomes mandatory", desc: "CBAM reports must use the EU calculation method (estimates allowed for up to 20% of the embedded emissions of complex goods). Default values can be used again from 2026",
           kr: "Calculation methods need adjustment", cn: "Conversion from China's own calculation method required" },
-    ko: { type: "EU 산정방식 의무화", desc: "CBAM 보고에서 EU 산정방식만 인정(기본값 사용 불가)",
+    ko: { type: "EU 산정방식 의무화", desc: "CBAM 보고는 EU 산정방식으로 작성(복합 제품은 내재배출량의 20%까지 추정치 가능). 2026년부터는 기본값도 다시 사용 가능",
           kr: "산정방식 조정 필요", cn: "중국 자체 산정방식에서의 변환 필요" },
-    zh: { type: "强制采用欧盟核算方法", desc: "CBAM报告仅认可欧盟核算方法（不得使用默认值）",
+    zh: { type: "强制采用欧盟核算方法", desc: "CBAM报告须采用欧盟核算方法（复杂产品隐含排放的20%以内可用估算值）。2026年起可再次使用默认值",
           kr: "需调整核算方法", cn: "需从中国自有核算方法转换" }
   },
   8: {
-    en: { type: "CBAM definitive period begins", desc: "CBAM definitive period: obligation to buy CBAM certificates; free allocation phase-out begins (2.5%/yr)",
-          kr: "Steel industry: ~KRW 191 bn per year (BAU)",
+    en: { type: "CBAM definitive period begins", desc: "CBAM definitive period: importers must surrender CBAM certificates (on sale from 1 February 2027; first deadline 30 September 2027). Free allocation is cut step by step: 2.5% in 2026, 48.5% in 2030, 100% from 2034",
+          kr: "Affects steel exports to the EU (3.17 Mt in 2022)",
           cn: "Affects exports of steel, aluminium and cement" },
-    ko: { type: "CBAM 본격 시행", desc: "CBAM 본격 개시. CBAM 인증서 구매 의무. 무상할당 감축 개시(연 2.5%)",
-          kr: "철강업계: 연간 1,910억 원(BAU)", cn: "철강·알루미늄·시멘트 수출에 영향" },
-    zh: { type: "CBAM正式实施", desc: "CBAM正式启动，须购买CBAM证书，免费配额开始削减（每年2.5%）",
-          kr: "钢铁业：每年约1,910亿韩元（BAU）", cn: "影响钢铁、铝、水泥出口" }
+    ko: { type: "CBAM 본격 시행", desc: "CBAM 본격 개시. 수입자는 CBAM 인증서를 제출(판매는 2027년 2월 1일부터, 첫 기한은 2027년 9월 30일). 무상할당은 단계적으로 감축: 2026년 2.5%, 2030년 48.5%, 2034년부터 100%",
+          kr: "대EU 철강 수출에 영향(2022년 317만 톤)", cn: "철강·알루미늄·시멘트 수출에 영향" },
+    zh: { type: "CBAM正式实施", desc: "CBAM正式启动，进口商须提交CBAM证书（2027年2月1日起出售，首次截止日为2027年9月30日）。免费配额逐步削减：2026年2.5%，2030年48.5%，2034年起100%",
+          kr: "影响对欧盟的钢铁出口（2022年为317万吨）", cn: "影响钢铁、铝、水泥出口" }
   },
   9: {
-    en: { type: "ETS2 begins", desc: "ETS2 (buildings and road transport) begins" },
-    ko: { type: "ETS2 개시", desc: "ETS2(건물·도로교통) 개시" },
-    zh: { type: "ETS2启动", desc: "ETS2（建筑与道路交通）启动" }
+    en: { type: "ETS2 begins", desc: "ETS2 (buildings and road transport) begins. Postponed from 2027 to 2028 by Regulation (EU) 2026/667" },
+    ko: { type: "ETS2 개시", desc: "ETS2(건물·도로교통) 개시. 규정 (EU) 2026/667로 2027년에서 2028년으로 연기" },
+    zh: { type: "ETS2启动", desc: "ETS2（建筑与道路交通）启动。根据法规(EU) 2026/667，由2027年推迟至2028年" }
   },
   10: {
-    en: { type: "CBAM fully phased in", desc: "Free allocation for CBAM sectors fully removed; 100% auctioning",
+    en: { type: "CBAM fully phased in", desc: "Under current law, free allocation for CBAM sectors ends. A Commission proposal of July 2026 (not yet adopted) would extend part of it to the end of 2037",
           kr: "Korean steel: pays the full gap to the EU ETS price",
-          cn: "China's three sectors: pay the full EU ETS price" },
-    ko: { type: "CBAM 완전 시행", desc: "CBAM 대상 업종의 무상할당 100% 폐지. 완전 유상화",
-          kr: "한국 철강: EU-ETS 가격과의 차액 전액 부담", cn: "중국 3개 업종: EU-ETS 가격 전액 부담" },
-    zh: { type: "CBAM全面实施", desc: "CBAM覆盖行业免费配额全部取消，实现完全有偿",
-          kr: "韩国钢铁：全额承担与EU-ETS价格的差额", cn: "中国三大行业：全额承担EU-ETS价格" }
+          cn: "China's three sectors: bear the gap to the EU ETS price (a carbon price paid in China can be deducted, net of rebates)" },
+    ko: { type: "CBAM 완전 시행", desc: "현행법에서는 CBAM 대상 업종의 무상할당이 끝남. 2026년 7월의 집행위원회 제안(미채택)은 일부를 2037년 말까지 연장",
+          kr: "한국 철강: EU-ETS 가격과의 차액 전액 부담", cn: "중국 3개 업종: EU-ETS 가격과의 차액 부담(중국에서 낸 탄소가격은 환급 등을 빼고 공제 가능)" },
+    zh: { type: "CBAM全面实施", desc: "按现行法，CBAM覆盖行业的免费配额全部结束。欧盟委员会2026年7月的提案（尚未通过）拟将部分免费配额延至2037年底",
+          kr: "韩国钢铁：全额承担与EU-ETS价格的差额", cn: "中国三大行业：承担与EU-ETS价格的差额（在中国已支付的碳价，扣除返还等后可抵扣）" }
   },
   11: {
     en: { type: "Climate neutrality", desc: "EU climate-neutrality target year" },

@@ -11,7 +11,7 @@
 | Page | Content |
 |------|---------|
 | **Overview** | KPI cards (price, coverage, entities) + carbon price trend chart (USD-converted) |
-| **Compare** | 5-dimension radar chart + detailed comparison table (14 metrics) |
+| **Compare** | 4-dimension radar chart + detailed comparison table (14 metrics) |
 | **Allocation** | Phase timeline (Gantt) + allocation method evolution (GF → BM → Auction) |
 | **CBAM** | EU CBAM timeline (11 events, 2005-2050) with Korea/China impact badges |
 | **Convergence** | Scatter plot (system age vs price) with 2030 predictions + 5 convergence/divergence axes |

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETS System Comparison</title>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-<script src="shared.js?v=15"></script>
+<script src="shared.js?v=16"></script>
 </head>
 <body>
 <script>initPage('compare');</script>
@@ -24,6 +24,7 @@
     <table id="compare-table"></table>
   </div>
 </div>
+<p id="compare-footnote" hidden style="text-align:center;color:var(--muted);font-size:0.85em;max-width:1080px;margin:8px auto 0;padding:0 16px;white-space:pre-line;"></p>
 
 <style>
 #compare-table { width:100%; border-collapse:collapse; font-size:0.85em; }
@@ -37,10 +38,10 @@
 <script>
 // === RADAR AXES (multilingual) ===
 const RADAR_AXES = {
-  en: ['Price Level', 'Coverage %', 'Auction %', 'Penalty Severity', 'System Age'],
-  ja: ['\u4FA1\u683C\u6C34\u6E96', '\u30AB\u30D0\u30FC\u7387 %', '\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\u7387 %', '\u7F70\u5247\u306E\u53B3\u3057\u3055', '\u5236\u5EA6\u5E74\u9F62'],
-  ko: ['\uAC00\uACA9 \uC218\uC900', '\uCEE4\uBC84\uC728 %', '\uACBD\uB9E4\uC728 %', '\uBC8C\uCE59 \uAC15\uB3C4', '\uC81C\uB3C4 \uC5F0\uB839'],
-  zh: ['\u4EF7\u683C\u6C34\u5E73', '\u8986\u76D6\u7387 %', '\u62CD\u5356\u7387 %', '\u5904\u7F5A\u4E25\u5389\u5EA6', '\u5236\u5EA6\u5E74\u9F84']
+  en: ['Price Level', 'Coverage %', 'Auction %', 'System Age'],
+  ja: ['\u4FA1\u683C\u6C34\u6E96', '\u30AB\u30D0\u30FC\u7387 %', '\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\u7387 %', '\u5236\u5EA6\u5E74\u9F62'],
+  ko: ['\uAC00\uACA9 \uC218\uC900', '\uCEE4\uBC84\uC728 %', '\uACBD\uB9E4\uC728 %', '\uC81C\uB3C4 \uC5F0\uB839'],
+  zh: ['\u4EF7\u683C\u6C34\u5E73', '\u8986\u76D6\u7387 %', '\u62CD\u5356\u7387 %', '\u5236\u5EA6\u5E74\u9F84']
 };
 
 let RADAR_VALUES = null;
@@ -96,37 +97,51 @@ let PRICES = null;
 // value stored in data/systems.json. Flat on purpose: a repeated literal such as
 // Yes/No/TBD has one meaning, so one translation.
 const VALUE_I18N = {
+  'MRR + accredited verifier (AVR)': { ja: 'MRR＋認定検証機関（AVR）', ko: 'MRR+인정 검증기관(AVR)', zh: 'MRR+认可核查机构（AVR）' },
+  'Not specified for 2025-26 (not allowed 2023-24)': { ja: '2025・2026年度は明記なし（2023・2024年度は不可）', ko: '2025·2026년도 명시 없음(2023·2024년도 불허)', zh: '2025、2026年度未明确（2023、2024年度不可）' },
+  'Govt rules + accredited verifier': { ja: '政府の指針＋外部検証機関', ko: '정부 지침+외부 검증 전문기관', zh: '政府指南+外部核查机构' },
+  'No (ICAP)': { ja: 'なし（ICAP）', ko: '없음(ICAP)', zh: '无（ICAP）' },
+  'Yes (J-Credit + JCM, up to 10%)': { ja: 'あり（J-クレジット・JCM、10%まで）', ko: '있음(J-크레딧·JCM, 10% 이내)', zh: '有（J-Credit与JCM，不超过10%）' },
+  '15% (2026; power 50% by 2030), 0% for leakage-exposed': { ja: '15%（2026年・発電は2030年に50%）、漏出懸念の業種は0%', ko: '15%(2026년, 발전은 2030년 50%), 탄소누출 우려업종 0%', zh: '15%（2026年；发电2030年达50%）；碳泄漏风险行业0%' },
+  'Up to 57% (2021-30)': { ja: '最大57%（2021〜30年）', ko: '최대 57%(2021~30년)', zh: '最高57%（2021—30年）' },
+  '3,680 (2026)': { ja: '3,680（2026年）', ko: '3,680개(2026년)', zh: '3,680家（2026年）' },
+  '772 (Phase 4, 2026-30)': { ja: '772（第4次・2026〜30年）', ko: '772개(제4차, 2026~2030년)', zh: '772家（第四期，2026—2030年）' },
+  '12,500+ (2025)': { ja: '12,500超（2025年）', ko: '12,500개 초과(2025년)', zh: '超过12,500家（2025年）' },
+  'Nearly 60% of GHG (est.)': { ja: 'GHG の60%近く（見込み）', ko: 'GHG의 60% 가까이(전망)', zh: 'GHG的近60%（预计）' },
+  '2026 (trial from 2023)': { ja: '2026（試行は2023〜）', ko: '2026(시범 2023~)', zh: '2026（2023年起试行）' },
   'Absolute': { ja: '絶対量', ko: '절대량', zh: '绝对量' },
   'Intensity-based': { ja: '強度基準', ko: '강도 기반', zh: '强度基准' },
-  'Voluntary targets': { ja: '自主目標', ko: '자발적 목표', zh: '自愿目标' },
-  '~40% of GHG': { ja: 'GHG の約40%', ko: 'GHG의 약 40%', zh: 'GHG的约40%' },
-  '~68% of GHG': { ja: 'GHG の約68%', ko: 'GHG의 약 68%', zh: 'GHG的约68%' },
-  '~60% (power only)': { ja: '約60%（発電のみ）', ko: '약 60%(발전만)', zh: '约60%（仅电力）' },
-  'N/A (GX League)': { ja: '該当なし（GXリーグ）', ko: '해당 없음(GX 리그)', zh: '不适用（GX联盟）' },
-  '~747 (GX League)': { ja: '約747（GXリーグ）', ko: '약 747(GX 리그)', zh: '约747（GX联盟）' },
+  'Bottom-up (no total cap)': { ja: '積み上げ（総量の上限なし）', ko: '상향식(총량 상한 없음)', zh: '自下而上（不设总量上限）' },
+  '~37% of GHG (2025)': { ja: 'GHG の約37%（2025年）', ko: 'GHG의 약 37%(2025년)', zh: 'GHG的约37%（2025年）' },
+  '~78% of GHG (2023)': { ja: 'GHG の約78%（2023年）', ko: 'GHG의 약 78%(2023년)', zh: 'GHG的约78%（2023年）' },
+  '65%+ of CO2 (4 sectors)': { ja: 'CO2 の65%以上（4業種）', ko: 'CO2의 65% 이상(4개 업종)', zh: 'CO2的65%以上（4个行业）' },
+  'No market yet (FY2026 band ¥1,700-4,300/t)': { ja: '市場は未開設（2026年度の上下限 1,700〜4,300円/t）', ko: '시장 미개설(2026년도 상·하한 1,700~4,300엔/t)', zh: '市场尚未开设（2026财年价格区间1,700—4,300日元/吨）' },
+  '300-400 (est.)': { ja: '300〜400社（見込み）', ko: '300~400개사(전망)', zh: '300—400家（预计）' },
   '0% (100% free)': { ja: '0%（100%無償）', ko: '0%(100% 무상)', zh: '0%（100%免费）' },
-  '0% (2033~ planned)': { ja: '0%（2033年〜予定）', ko: '0%(2033년~ 예정)', zh: '0%（2033年起计划）' },
+  '0% (power: from FY2033)': { ja: '0%（発電は2033年度〜）', ko: '0%(발전 2033년도~)', zh: '0%（发电自2033财年起）' },
   'BM + Auction': { ja: 'BM＋オークション', ko: 'BM+경매', zh: '基准法+拍卖' },
   'GF + BM + Auction': { ja: 'GF＋BM＋オークション', ko: 'GF+BM+경매', zh: '历史法+基准法+拍卖' },
-  'Intensity BM': { ja: '強度BM', ko: '강도 BM', zh: '强度基准法' },
-  'Self-set targets': { ja: '自主設定目標', ko: '자체 설정 목표', zh: '自主设定目标' },
+  'BM (power) + intensity coeff. (steel, cement, aluminium)': { ja: 'BM（発電）＋強度係数（鉄鋼・セメント・アルミ）', ko: 'BM(발전)+배출집약도 계수(철강·시멘트·알루미늄)', zh: '基准法（发电）+强度系数法（钢铁、水泥、铝冶炼）' },
+  'Free: BM + GF': { ja: '無償：BM＋GF', ko: '무상: BM+GF', zh: '免费：基准法+历史法' },
   'No (Phase 4)': { ja: 'なし（フェーズ4）', ko: '없음(4단계)', zh: '无（第四阶段）' },
-  'Yes (KOC, 10%)': { ja: 'あり（KOC、10%）', ko: '있음(KOC, 10%)', zh: '有（KOC，10%）' },
-  'Yes (CCER, 5%)': { ja: 'あり（CCER、5%）', ko: '있음(CCER, 5%)', zh: '有（CCER，5%）' },
-  '€100/t + next year': { ja: '€100/t＋翌年義務', ko: '€100/t+차년도 의무', zh: '€100/t+次年补缴' },
-  '3x market price': { ja: '市場価格の3倍', ko: '시장가격의 3배', zh: '市场价格的3倍' },
-  '1-5x avg price': { ja: '平均価格の1〜5倍', ko: '평균가격의 1~5배', zh: '平均价格的1~5倍' },
-  'Name & shame (TBD)': { ja: '公表による制裁（未定）', ko: '공표 방식(미정)', zh: '公开通报（待定）' },
+  'Yes (KOC, up to 5%)': { ja: 'あり（KOC、5%まで）', ko: '있음(KOC, 5% 이내)', zh: '有（KOC，不超过5%）' },
+  'Yes (CCER, up to 5%)': { ja: 'あり（CCER、5%まで）', ko: '있음(CCER, 5% 이내)', zh: '有（CCER，不超过5%）' },
+  '€135/t (2025) + surrender shortfall next year': { ja: '€135/t（2025年分）＋不足分を翌年に提出', ko: '€135/t(2025년분)+부족분 다음 해 제출', zh: '€135/t（2025年度）+次年补缴' },
+  'Up to 3x avg market price': { ja: '平均市場価格の3倍以下', ko: '평균 시장가격의 3배 이하', zh: '平均市场价格3倍以下' },
+  'CNY 1-5M, then 5-10x avg price if not corrected in time': { ja: '100万〜500万元、是正の期限内に納めなければ平均価格の5〜10倍', ko: '100만~500만 위안, 시정 기한 내 미제출 시 평균가격의 5~10배', zh: '100万—500万元；限期内仍未清缴，处均价5—10倍' },
+  '1.1x ceiling price': { ja: '上限価格の1.1倍', ko: '상한가격의 1.1배', zh: '上限价格的1.1倍' },
   'Yes': { ja: 'あり', ko: '있음', zh: '有' },
-  'No': { ja: 'なし', ko: '없음', zh: '无' },
-  'TBD': { ja: '未定', ko: '미정', zh: '待定' },
-  'Limited': { ja: '限定的', ko: '제한적', zh: '有限' },
-  'CEMS + Calc.': { ja: 'CEMS＋算定', ko: 'CEMS+산정', zh: 'CEMS+核算' },
-  '-62% (vs 2005)': { ja: '-62%（2005年比）', ko: '-62%(2005년 대비)', zh: '-62%（较2005年）' },
-  '-40% (vs 2018)': { ja: '-40%（2018年比）', ko: '-40%(2018년 대비)', zh: '-40%（较2018年）' },
-  '-65% intensity (vs 2005)': { ja: '強度 -65%（2005年比）', ko: '강도 -65%(2005년 대비)', zh: '强度-65%（较2005年）' },
-  '-46% (vs 2013)': { ja: '-46%（2013年比）', ko: '-46%(2013년 대비)', zh: '-46%（较2013年）' },
-  'GHG Protocol': { ja: 'GHGプロトコル', ko: 'GHG 프로토콜', zh: 'GHG核算体系' }
+  'Yes (2025+ vintages)': { ja: 'あり（2025年度以降の枠）', ko: '있음(2025년도 이후 배출권)', zh: '有（2025年度及以后的配额）' },
+  'Limited (6x net sales, 2026)': { ja: '上限あり（純売渡量の6倍・2026年分）', ko: '제한적(순매도량의 6배, 2026년분)', zh: '有上限（净卖出量的6倍，2026年度）' },
+  'Not across phases': { ja: '期をまたぐ借入は不可', ko: '계획기간을 넘는 차입 불가', zh: '不可跨阶段借入' },
+  'Yes (rules under review)': { ja: 'あり（決まりは検討中）', ko: '있음(규칙 검토 중)', zh: '有（规则研究中）' },
+  'Limited (none in final year)': { ja: '上限あり（期の最終年は不可）', ko: '제한적(계획기간 마지막 해는 불가)', zh: '有上限（每期最后一年不可）' },
+  'Calculation + verification': { ja: '算定＋検証', ko: '산정+검증', zh: '核算+核查' },
+  'ETS emissions -62% (vs 2005)': { ja: 'ETS の排出 -62%（2005年比）', ko: 'ETS 배출량 -62%(2005년 대비)', zh: 'ETS排放量 -62%（较2005年）' },
+  'National GHG -40% (vs 2018)': { ja: '国全体 -40%（2018年比）', ko: '국가 전체 -40%(2018년 대비)', zh: '全国 -40%（较2018年）' },
+  'National CO2/GDP -65%+ (vs 2005)': { ja: '国全体のGDP当たりCO2排出 -65%以上（2005年比）', ko: '국가 전체 GDP당 CO2 -65% 이상(2005년 대비)', zh: '全国单位GDP二氧化碳排放下降65%以上（较2005年）' },
+  'National GHG -46% (vs FY2013)': { ja: '国全体 -46%（2013年度比）', ko: '국가 전체 -46%(2013년도 대비)', zh: '全国 -46%（较2013财年）' },
+  'METI rules + registered verifier': { ja: '経産省の規則＋登録確認機関', ko: '경제산업성 규칙+등록확인기관', zh: '经产省规则+登记核查机构' },
 };
 function valueText(v) {
   const d = VALUE_I18N[v];
@@ -139,6 +154,16 @@ function priceCell(country, fixed) {
   const f = formatYearlyPrice(PRICES, key);
   return f ? f.table : '\u2014';
 }
+
+// <footnote>
+const COMPARE_FOOTNOTE = {"en": "Coverage is not on one basis: China = share of CO2, others = share of GHG; Korea includes indirect emissions (electricity, heat). In the chart, the auction axis is the share of all allowances in the current phase, and system age counts from the start of each system (for China, the national market in 2021; for Japan, the voluntary phase in FY2023).", "ja": "対象の割合の物差しは国で違う。中国は CO2、ほかは GHG に対する割合。韓国は電気・熱の間接排出を含む。図の競売の軸は、今の期の枠の全体に対する割合。制度年齢は各制度の始まりから数える（中国は2021年の全国市場、日本は2023年度の自主参加の段階から）。", "ko": "적용 비율의 기준은 나라마다 다름. 중국은 CO2, 나머지는 GHG 대비. 한국은 전력·열의 간접배출 포함. 그림의 경매 축은 현 계획기간 배출권 전체에 대한 비율. 제도 연령은 각 제도의 시작부터 셈(중국은 2021년 전국 시장, 일본은 2023년도 자율 참여 단계부터).", "zh": "覆盖比例口径不一：中国为占CO2的比例，其他为占GHG的比例；韩国含电力、热力间接排放。图中拍卖轴为占本阶段全部配额的比例，制度年龄自各制度启动起计算（中国自2021年全国市场起，日本自2023财年自愿阶段起）。"};
+function renderFootnote() {
+  const el = document.getElementById('compare-footnote');
+  const text = COMPARE_FOOTNOTE[getLang()] || COMPARE_FOOTNOTE.en || '';
+  el.textContent = text;
+  el.hidden = !text;
+}
+// </footnote>
 
 function renderTable() {
   if (!TABLE_VALUES) return;
@@ -163,6 +188,7 @@ function renderTable() {
   });
   html += '</tbody>';
   document.getElementById('compare-table').innerHTML = html;
+  renderFootnote();
 }
 
 let sortCol = -1, sortAsc = true;

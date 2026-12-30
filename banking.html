@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETS Banking Rules</title>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-<script src="shared.js?v=15"></script>
+<script src="shared.js?v=16"></script>
 </head>
 <body>
 <script>initPage('banking');</script>
@@ -38,9 +38,6 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="sim-results"></div>
   </div>
 </div>
-
-<!-- Chart 3: 4-Country Comparison -->
-<div class="chart-wrap"><div class="chart-box" id="country-compare-chart"></div></div>
 
 <!-- Comparison Table -->
 <div class="chart-wrap">
@@ -120,7 +117,7 @@ function renderPhaseEvo() {
       yaxis: 'y'
     },
     {
-      name: t('volume') + ' (Mt)',
+      name: t('volume'),
       x: labels, y: phases.map(p => p.total_volume_mt),
       type: 'scatter', mode: 'lines+markers',
       line: { color: THEME.accent, width: 3 },
@@ -208,23 +205,23 @@ function updateSimulator() {
   const kr2 = Math.max(kr2_calc, sim.korea.year2_min);
   const kr2_min = kr2_calc < sim.korea.year2_min;
   // China
-  const cn = sim.china.base + ns * sim.china.multiplier;
+  // China: the volume formula applied only to the 2019-24 conversion window (closed June 2026)
 
   document.getElementById('sim-results').innerHTML = `
     <div class="sim-card" style="border-color:${THEME.countries.Korea}33;">
       <div class="sim-label" style="color:${THEME.countries.Korea};">\u{1F1F0}\u{1F1F7} ${countryName('Korea')} ${t('simYear1')}</div>
       <div class="sim-value">${kr1.toLocaleString()}</div>
-      <div class="sim-note">${kr1_min ? '\u26A0 ' + t('simMinGuarantee') : t('simNoteNs5') + kr1_calc.toLocaleString()}</div>
+      <div class="sim-note">${kr1_min ? '\u26A0 ' + t('simMinGuarantee') : t('simNoteNs5').replace('{n}', sim.korea.year1_multiplier) + kr1_calc.toLocaleString()}</div>
     </div>
     <div class="sim-card" style="border-color:${THEME.countries.Korea}33;">
       <div class="sim-label" style="color:${THEME.countries.Korea};">\u{1F1F0}\u{1F1F7} ${countryName('Korea')} ${t('simYear2')}</div>
       <div class="sim-value">${kr2.toLocaleString()}</div>
-      <div class="sim-note">${kr2_min ? '\u26A0 ' + t('simMinGuarantee') : t('simNoteNs5') + kr2_calc.toLocaleString()}</div>
+      <div class="sim-note">${kr2_min ? '\u26A0 ' + t('simMinGuarantee') : t('simNoteNs5').replace('{n}', sim.korea.year2_multiplier) + kr2_calc.toLocaleString()}</div>
     </div>
     <div class="sim-card" style="border-color:${THEME.countries.China}33;">
       <div class="sim-label" style="color:${THEME.countries.China};">\u{1F1E8}\u{1F1F3} ${countryName('China')}</div>
-      <div class="sim-value">${cn.toLocaleString()}</div>
-      <div class="sim-note">${t('simNoteCn')}${cn.toLocaleString()}</div>
+      <div class="sim-value">${{en:'Allowed',ja:'可',ko:'가능',zh:'可结转'}[getLang()]||'Allowed'}</div>
+      <div class="sim-note">${t('simNoteCn')}</div>
     </div>
     <div class="sim-card" style="border-color:${THEME.countries.EU}33;">
       <div class="sim-label" style="color:${THEME.countries.EU};">\u{1F1EA}\u{1F1FA} EU</div>
@@ -232,40 +229,6 @@ function updateSimulator() {
       <div class="sim-note">${{en:'Unlimited banking',ja:'無制限繰越',ko:'무제한 이월',zh:'无限制结转'}[getLang()]||'Unlimited banking'}</div>
     </div>
   `;
-}
-
-// === CHART 3: Country Comparison (horizontal bar) ===
-function renderCountryCompare() {
-  if (!DATA) return;
-  const c = DATA.countries;
-  const countries = ['EU', 'Korea', 'China', 'Japan'];
-  const colors = countries.map(k => THEME.countries[k]);
-
-  const traces = [
-    {
-      name: t('banking') + ' ' + t('restriction'),
-      y: countries.map(countryName), x: countries.map(k => c[k].strictness),
-      type: 'bar', orientation: 'h',
-      marker: { color: colors.map(c => c + 'cc') },
-      text: countries.map(k => L(c[k].banking)),
-      textposition: 'inside',
-      textfont: { color: '#fff', size: 12 },
-      hovertemplate: '<b>%{y}</b><br>%{text}<br>Strictness: %{x}/100<extra></extra>'
-    }
-  ];
-
-  const layout = darkLayout(t('chartCountryCompare'), {
-    xaxis: { title: {en:'Strictness →',ja:'厳格度 →',ko:'엄격도 →',zh:'严格度 →'}[getLang()]||'Strictness →', range: [0, 100], gridcolor: THEME.border, tickfont: { color: THEME.muted } },
-    yaxis: { tickfont: { color: THEME.muted, size: 13 }, automargin: true },
-    showlegend: false,
-    height: 320,
-    margin: { l: 80, r: 30, t: 50, b: 50 },
-    annotations: [
-      { x: 85, y: 'EU', text: {en:'MSR controls supply',ja:'MSRが供給制御',ko:'MSR 공급 제어',zh:'MSR控制供应'}[getLang()]||'MSR controls supply', showarrow: false, font: { color: THEME.dimmed, size: 10 } }
-    ]
-  });
-
-  Plotly.newPlot('country-compare-chart', traces, layout, plotlyConfig);
 }
 
 // === COMPARISON TABLE ===
@@ -300,28 +263,28 @@ function renderTable() {
 // === INSIGHTS ===
 const INSIGHTS = {
   en: [
-    '<strong>Korea\'s Evolution</strong>: Phase 1 (unlimited banking + 100% free allocation) killed market liquidity. The net-sales-based restriction (Phase 2+) forced trading, and the June 2025 expansion from NS\u00D73 to NS\u00D75 further increased flexibility while maintaining the sell-to-bank incentive.',
-    '<strong>China\'s Innovation</strong>: Trade-linked banking (Base 100K + NS \u00D7 1.5) creates a "sell more, bank more" incentive. Borrowing was abolished in 2023 after temporary use in 2021-2022. In Aug 2025, China announced a historic shift toward absolute emissions caps.',
+    '<strong>Korea\'s Evolution</strong>: Phase 1 (unlimited banking + 100% free allocation) killed market liquidity. The net-sales-based restriction (Phase 2+) forced trading. The multiple went from NS×3 to NS×5 in June 2025, and in Phase 4 it rises each year from NS×6 (2026) to NS×10 (2030), keeping the sell-to-bank incentive. In the phase chart, auction rates are those for sectors subject to auctions.',
+    '<strong>China\'s Innovation</strong>: For 2019-24 allowances, China tied carryover to trading: the more a company sold, the more it could convert into 2025 allowances (base amount + NS × 1.5; the base was 10,000 t for power and 100,000 t for steel, cement and aluminium). That window closed on 10 June 2026. The old allowances no longer count for 2025 and later, while 2025 and 2026 allowances can be used in later years under the relevant rules. In August 2025, China announced a step-by-step move to caps on total allowances.',
     '<strong>EU\'s Approach</strong>: Unlimited banking works when combined with MSR (Market Stability Reserve) which automatically absorbs excess supply. The key is indirect control rather than direct limits.',
-    '<strong>Japan\'s Entry</strong>: GX-ETS Phase 2 (mandatory from 2026) adopted unlimited banking with no borrowing \u2014 similar to the EU model. A price floor/ceiling mechanism will provide additional stability.'
+    '<strong>Japan\'s Entry</strong>: GX-ETS Phase 2 (mandatory from FY2026) lets companies carry surplus allowances into the next year, with detailed rules still under review, and does not allow borrowing (ICAP). A price floor and ceiling (¥1,700-4,300/t in FY2026) will provide additional stability.'
   ],
   ja: [
-    '<strong>\u97D3\u56FD\u306E\u9032\u5316</strong>: Phase 1\uFF08\u7121\u5236\u9650\u7E70\u8D8A + \u7121\u511F\u5272\u5F53100%\uFF09\u306F\u5E02\u5834\u306E\u6D41\u52D5\u6027\u3092\u6BBA\u3057\u305F\u3002\u7D14\u58F2\u6E21\u91CF\u57FA\u6E96\uFF08Phase 2+\uFF09\u304C\u53D6\u5F15\u3092\u4FC3\u3057\u30012025\u5E746\u6708\u306BNS\u00D73\u304B\u3089NS\u00D75\u3078\u62E1\u5927\u3002\u58F2\u5374\u30A4\u30F3\u30BB\u30F3\u30C6\u30A3\u30D6\u3092\u7DAD\u6301\u3057\u3064\u3064\u67D4\u8EDF\u6027\u3092\u5411\u4E0A\u3002',
-    '<strong>\u4E2D\u56FD\u306E\u9769\u65B0</strong>: \u53D6\u5F15\u9023\u52D5\u578B\uFF08\u57FA\u790E10\u4E07 + NS \u00D7 1.5\uFF09\u306F\u300C\u58F2\u308C\u3070\u58F2\u308B\u307B\u3069\u7E70\u8D8A\u3067\u304D\u308B\u300D\u30A4\u30F3\u30BB\u30F3\u30C6\u30A3\u30D6\u3092\u751F\u307F\u51FA\u3057\u305F\u3002\u501F\u5165\u306F2023\u5E74\u306B\u5EC3\u6B62\u30022025\u5E748\u6708\u3001\u7D76\u5BFE\u30AD\u30E3\u30C3\u30D7\u3078\u306E\u6B74\u53F2\u7684\u8EE2\u63DB\u3092\u767A\u8868\u3002',
+    '<strong>韓国の進化</strong>: Phase 1（無制限繰越 + 無償割当100%）は市場の流動性を殺した。純売渡量基準（Phase 2+）が取引を促した。倍率は2025年6月にNS×3からNS×5へ、Phase 4ではNS×6（2026年分）からNS×10（2030年分）へ毎年上がる。売却インセンティブは維持。期の図の有償の割合は、競売の対象の業種に掛かる率。',
+    '<strong>中国の革新</strong>: 2019〜2024年度の枠では、繰越を取引に連動させた。売れば売るほど、2025年度の枠に転換できる量が増える仕組み（基礎量 + NS × 1.5。基礎量は発電が1万トン、鉄鋼・セメント・アルミが10万トン）で、2026年6月10日に締め切られた。古い枠は2025年度以降の納付に使えず、2025・2026年度の枠は、関連の規定に従って後の年度にも使える。2025年8月に、枠の総量の上限への段階的な移行を発表。',
     '<strong>EU\u306E\u30A2\u30D7\u30ED\u30FC\u30C1</strong>: \u7121\u5236\u9650\u30D0\u30F3\u30AD\u30F3\u30B0\u306FMSR\uFF08\u5E02\u5834\u5B89\u5B9A\u5316\u30EA\u30B6\u30FC\u30D6\uFF09\u3068\u7D44\u307F\u5408\u308F\u305B\u308B\u3053\u3068\u3067\u6A5F\u80FD\u3002\u904E\u5270\u4F9B\u7D66\u3092\u81EA\u52D5\u5438\u53CE\u3059\u308B\u9593\u63A5\u7684\u306A\u5236\u5FA1\u304C\u9375\u3002',
-    '<strong>\u65E5\u672C\u306E\u53C2\u5165</strong>: GX-ETS Phase 2\uFF082026\u5E74\u7FA9\u52D9\u5316\uFF09\u306F\u7121\u5236\u9650\u7E70\u8D8A\u30FB\u501F\u5165\u7981\u6B62\u3092\u63A1\u7528 \u2014 EU\u30E2\u30C7\u30EB\u306B\u8FD1\u3044\u3002\u4FA1\u683C\u4E0A\u4E0B\u9650\u5236\u5EA6\u304C\u8FFD\u52A0\u306E\u5B89\u5B9A\u6027\u3092\u63D0\u4F9B\u3002'
+    '<strong>日本の参入</strong>: GX-ETS Phase 2（2026年度から義務化）は、余った排出枠を翌年度に繰り越せる。細かい決まりは検討中で、借入は不可（ICAP）。価格の上下限（2026年度は1,700〜4,300円/t）が追加の安定性を提供。'
   ],
   ko: [
-    '<strong>\uD55C\uAD6D\uC758 \uC9C4\uD654</strong>: 1\uCC28(\uBB34\uC81C\uD55C \uC774\uC6D4 + \uBB34\uC0C1\uD560\uB2F9 100%)\uB294 \uC2DC\uC7A5 \uC720\uB3D9\uC131\uC744 \uC8FD\uC600\uB2E4. \uC21C\uB9E4\uB3C4\uB7C9 \uAE30\uC900(2\uCC28+)\uC774 \uAC70\uB798\uB97C \uCD09\uC9C4\uD588\uACE0, 2025\uB144 6\uC6D4 NS\u00D73\u2192NS\u00D75 \uD655\uB300\uB85C \uC720\uC5F0\uC131 \uD5A5\uC0C1. \uB9E4\uB3C4 \uC778\uC13C\uD2F0\uBE0C\uB294 \uC720\uC9C0.',
-    '<strong>\uC911\uAD6D\uC758 \uD601\uC2E0</strong>: \uAC70\uB798\uC5F0\uB3D9\uD615(\uAE30\uCD08 10\uB9CC + NS \u00D7 1.5)\uC740 "\uB9CE\uC774 \uD314\uC218\uB85D \uB9CE\uC774 \uC774\uC6D4" \uC778\uC13C\uD2F0\uBE0C\uB97C \uCC3D\uCD9C. \uCC28\uC785\uC740 2023\uB144 \uD3D0\uC9C0. 2025\uB144 8\uC6D4, \uC808\uB300\uCE21 \uCE21\uC73C\uB85C\uC758 \uC5ED\uC0AC\uC801 \uC804\uD658 \uBC1C\uD45C.',
-    '<strong>EU\uC758 \uC811\uADFC\uBC95</strong>: MSR(\uC2DC\uC7A5\uC548\uC815\uD654\uB9AC\uC800\uBE0C)\uC640 \uACB0\uD569\uD558\uBA74 \uBB34\uC81C\uD55C \uC774\uC6D4\uB3C4 \uC791\uB3D9. \uACFC\uC7C9\uACF5\uAE09\uC744 \uC790\uB3D9 \uD761\uC218\uD558\uB294 \uAC04\uC811 \uD1B5\uC81C\uAC00 \uD575\uC2EC.',
-    '<strong>\uC77C\uBCF8\uC758 \uCC38\uC5EC</strong>: GX-ETS 2\uCC28(2026\uB144 \uC758\uBB34\uD654)\uB294 \uBB34\uC81C\uD55C \uC774\uC6D4\u00B7\uCC28\uC785 \uAE08\uC9C0\uB97C \uCC44\uD0DD \u2014 EU \uBAA8\uB378\uACFC \uC720\uC0AC. \uAC00\uACA9 \uC0C1\uD558\uD55C\uC81C\uAC00 \uCD94\uAC00 \uC548\uC815\uC131 \uC81C\uACF5.'
+    '<strong>한국의 진화</strong>: 1차(무제한 이월 + 무상할당 100%)는 시장 유동성을 죽였다. 순매도량 기준(2차+)이 거래를 촉진했다. 배수는 2025년 6월 NS×3에서 NS×5로, 4차에서는 NS×6(2026년분)에서 NS×10(2030년분)으로 매년 올라간다. 매도 인센티브는 유지. 기간별 그림의 유상 비율은 경매 대상 업종에 적용되는 비율.',
+    '<strong>중국의 혁신</strong>: 2019~2024년도 배출권에서는 이월을 거래에 연동시켰다. 많이 팔수록 2025년도 배출권으로 바꿀 수 있는 양이 늘어나는 구조(기초량 + NS × 1.5. 기초량은 발전 1만 톤, 철강·시멘트·알루미늄 10만 톤)로, 2026년 6월 10일에 마감되었다. 이전 배출권은 2025년도 이후의 제출에 쓸 수 없고, 2025·2026년도 배출권은 관련 규정에 따라 이후 연도에도 쓸 수 있다. 2025년 8월, 배출권 총량 상한으로의 단계적 전환을 발표.',
+    '<strong>EU의 접근법</strong>: MSR(시장안정화리저브)와 결합하면 무제한 이월도 작동. 과잉공급을 자동 흡수하는 간접 통제가 핵심.',
+    '<strong>일본의 참여</strong>: GX-ETS 2차(2026년도부터 의무화)는 남은 배출권을 다음 연도로 이월할 수 있다. 세부 규칙은 검토 중이며 차입은 불가(ICAP). 가격 상하한(2026년도 1,700~4,300엔/t)이 추가 안정성 제공.'
   ],
   zh: [
-    '<strong>\u97E9\u56FD\u7684\u8FDB\u5316</strong>\uFF1A\u7B2C\u4E00\u9636\u6BB5\uFF08\u65E0\u9650\u7ED3\u8F6C + \u514D\u8D39\u5206\u914D100%\uFF09\u626B\u706D\u4E86\u5E02\u573A\u6D41\u52A8\u6027\u3002\u51C0\u5356\u51FA\u91CF\u57FA\u51C6\uFF08\u7B2C\u4E8C\u9636\u6BB5+\uFF09\u4FC3\u8FDB\u4E86\u4EA4\u6613\uFF0C2025\u5E746\u6708\u4ECENS\u00D73\u6269\u5927\u81F3NS\u00D75\uFF0C\u7EF4\u6301\u5356\u51FA\u6FC0\u52B1\u7684\u540C\u65F6\u63D0\u9AD8\u7075\u6D3B\u6027\u3002',
-    '<strong>\u4E2D\u56FD\u7684\u521B\u65B0</strong>\uFF1A\u4EA4\u6613\u8054\u52A8\u578B\uFF08\u57FA\u784010\u4E07 + NS \u00D7 1.5\uFF09\u521B\u9020\u4E86\u201C\u5356\u5F97\u8D8A\u591A\uFF0C\u7ED3\u8F6C\u8D8A\u591A\u201D\u7684\u6FC0\u52B1\u3002\u501F\u5165\u4E8E2023\u5E74\u5E9F\u6B62\u30022025\u5E748\u6708\uFF0C\u53D1\u5E03\u5411\u7EDD\u5BF9\u6392\u653E\u4E0A\u9650\u8F6C\u578B\u7684\u5386\u53F2\u6027\u6307\u5BFC\u610F\u89C1\u3002',
+    '<strong>韩国的进化</strong>：第一阶段（无限结转 + 免费分配100%）扼杀了市场流动性。净卖出量基准（第二阶段+）促进了交易。倍数于2025年6月从NS×3提高到NS×5，第四阶段从NS×6（2026年度）逐年提高到NS×10（2030年度），维持卖出激励。阶段图中的拍卖比例为适用行业的比例。',
+    '<strong>中国的创新</strong>：对2019—2024年度配额，中国将结转与交易挂钩：卖出越多，可结转为2025年度配额的数量越多（基础结转量 + NS × 1.5；基础结转量为发电1万吨，钢铁、水泥、铝冶炼10万吨），已于2026年6月10日截止。旧配额不能用于2025年度及以后的清缴，2025、2026年度配额可按有关规定用于后续年度。2025年8月，宣布逐步转向配额总量控制。',
     '<strong>EU\u7684\u65B9\u6CD5</strong>\uFF1A\u65E0\u9650\u7ED3\u8F6C\u4E0EMSR\uFF08\u5E02\u573A\u7A33\u5B9A\u50A8\u5907\uFF09\u7ED3\u5408\u65F6\u53EF\u4EE5\u53D1\u6325\u4F5C\u7528\u3002\u81EA\u52A8\u5438\u6536\u8FC7\u5269\u4F9B\u5E94\u7684\u95F4\u63A5\u63A7\u5236\u662F\u5173\u952E\u3002',
-    '<strong>\u65E5\u672C\u7684\u53C2\u4E0E</strong>\uFF1AGX-ETS\u7B2C\u4E8C\u9636\u6BB5(2026\u5E74\u4E49\u52A1\u5316)\u91C7\u7528\u65E0\u9650\u7ED3\u8F6C\u3001\u7981\u6B62\u501F\u5165 \u2014 \u4E0EEU\u6A21\u5F0F\u76F8\u4F3C\u3002\u4EF7\u683C\u4E0A\u4E0B\u9650\u5236\u5EA6\u63D0\u4F9B\u989D\u5916\u7A33\u5B9A\u6027\u3002'
+    '<strong>日本的参与</strong>：GX-ETS第二阶段（2026财年起强制实施）允许将剩余配额结转至下一年度，具体规则仍在研究，不允许借入（ICAP）。价格上下限（2026财年1,700—4,300日元/吨）提供额外稳定性。'
   ]
 };
 
@@ -337,7 +300,6 @@ function renderAll() {
   renderPhaseEvo();
   renderTrading();
   updateSimulator();
-  renderCountryCompare();
   renderTable();
   renderInsights();
 }

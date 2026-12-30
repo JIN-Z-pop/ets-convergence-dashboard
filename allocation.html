@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETS Allocation Evolution</title>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-<script src="shared.js?v=15"></script>
+<script src="shared.js?v=16"></script>
 </head>
 <body>
 <script>initPage('allocation');</script>
@@ -18,6 +18,7 @@
 <div class="chart-wrap"><div class="chart-box" id="gantt-chart" style="min-height:350px"></div></div>
 
 <div class="chart-wrap"><div class="chart-box" id="method-chart" style="min-height:440px"></div></div>
+<p id="method-footnote" hidden style="text-align:center;color:var(--muted);font-size:0.85em;max-width:1080px;margin:8px auto 0;padding:0 16px;white-space:pre-line;"></p>
 
 <div class="analysis-box" id="alloc-analysis"></div>
 
@@ -25,28 +26,28 @@
 // === ANALYSIS TEXTS ===
 const ALLOC_TEXTS = {
   en: [
-    '<strong>EU</strong>: Grandfathering (Phase 1-2) \u2192 BM + Auction (Phase 3) \u2192 CBAM-linked full auctioning (Phase 4). The most mature system, approaching 100% paid allocation for CBAM sectors by 2034.',
-    '<strong>Korea</strong>: Started with 100% GF (Phase 1), introduced BM for select sectors (Phase 2), now at 90% free / 10% auction (Phase 3). Gradual but steady transition.',
-    '<strong>China</strong>: Intensity-based BM from Day 1. 100% free allocation. No auction mechanism yet. Expanding from power-only to 4 sectors (steel, cement, aluminum) in 2025.',
-    '<strong>Japan</strong>: GX League voluntary targets (2023). GX-ETS Phase 2 (2026) may introduce mandatory caps. Auction planned from Phase 3 (2033).'
+    '<strong>EU</strong>: Grandfathering (Phase 1-2) → BM + Auction (Phase 3-4). Free allocation for CBAM sectors is cut step by step from 2026 and is due to end in 2034. The most mature system.',
+    '<strong>Korea</strong>: 100% free in Phase 1 (mostly grandfathering), wider benchmarks in Phase 2, a 10% auction rate in Phase 3. In Phase 4 (2026-30) the rate is 15% for sectors not exposed to carbon leakage, rising to 50% for power by 2030. Gradual but steady transition.',
+    '<strong>China</strong>: Output-based benchmarks for power from Day 1. Expanded to 4 sectors in 2025 (steel, cement and aluminium, using intensity coefficients). 100% free allocation. No auctions yet.',
+    '<strong>Japan</strong>: GX League voluntary targets (FY2023-25). GX-ETS is mandatory from FY2026, with free allocation by benchmarks and grandfathering and no fixed total cap. Auctions for power are planned from FY2033.'
   ],
   ja: [
-    '<strong>EU</strong>: \u904E\u53BB\u6392\u51FA\u91CF\u57FA\u6E96\uFF08Phase 1-2\uFF09\u2192 BM+\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\uFF08Phase 3\uFF09\u2192 CBAM\u9023\u52D5\u306E\u5B8C\u5168\u6709\u511F\u5316\uFF08Phase 4\uFF09\u3002\u6700\u3082\u6210\u719F\u3057\u305F\u5236\u5EA6\u30672034\u5E74\u307E\u3067\u306BCBAM\u30BB\u30AF\u30BF\u30FC\u3067100%\u6709\u511F\u5272\u5F53\u306B\u5230\u9054\u3002',
-    '<strong>\u97D3\u56FD</strong>: Phase 1\u3067100%\u904E\u53BB\u6392\u51FA\u91CF\u57FA\u6E96\u304B\u3089\u958B\u59CB\u3001Phase 2\u3067\u4E00\u90E8\u30BB\u30AF\u30BF\u30FC\u306BBM\u3092\u5C0E\u5165\u3001Phase 3\u306790%\u7121\u511F/10%\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\u3002\u7DE9\u3084\u304B\u3060\u304C\u7740\u5B9F\u306A\u79FB\u884C\u3002',
-    '<strong>\u4E2D\u56FD</strong>: \u521D\u65E5\u304B\u3089\u5F37\u5EA6\u30D9\u30FC\u30B9BM\u3002100%\u7121\u511F\u5272\u5F53\u3002\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\u672A\u5C0E\u5165\u30022025\u5E74\u306B\u96FB\u529B\u306E\u307F\u304B\u30894\u30BB\u30AF\u30BF\u30FC\uFF08\u9244\u92FC\u30FB\u30BB\u30E1\u30F3\u30C8\u30FB\u30A2\u30EB\u30DF\uFF09\u306B\u62E1\u5927\u3002',
-    '<strong>\u65E5\u672C</strong>: GX\u30EA\u30FC\u30B0\u81EA\u4E3B\u76EE\u6A19\uFF082023\u5E74\uFF09\u3002GX-ETS Phase 2\uFF082026\u5E74\uFF09\u3067\u7FA9\u52D9\u7684\u4E0A\u9650\u5C0E\u5165\u306E\u53EF\u80FD\u6027\u3002Phase 3\uFF082033\u5E74\uFF09\u304B\u3089\u30AA\u30FC\u30AF\u30B7\u30E7\u30F3\u8A08\u753B\u3002'
+    '<strong>EU</strong>: 過去排出量基準（Phase 1-2）→ BM+オークション（Phase 3-4）。CBAM対象業種の無償割当は2026年から段階的に減り、2034年に終わる予定。最も成熟した制度。',
+    '<strong>韓国</strong>: Phase 1は100%無償（ほぼ過去排出量基準）、Phase 2でBMを拡大、Phase 3のオークション率は10%。Phase 4（2026〜30年）は漏出懸念のない業種で15%、発電は2030年に50%へ。緩やかだが着実な移行。',
+    '<strong>中国</strong>: 発電は初日から生産量当たりのBM。2025年に鉄鋼・セメント・アルミを加えて4業種に拡大（強度係数で割当）。100%無償割当。オークション未導入。',
+    '<strong>日本</strong>: GXリーグ自主目標（2023〜25年度）。GX-ETSは2026年度から義務の制度で、BMと過去排出量基準による無償割当。総量の上限は決めない。発電のオークションは2033年度から計画。'
   ],
   ko: [
-    '<strong>EU</strong>: \uACFC\uAC70\uBC30\uCD9C\uB7C9 \uAE30\uC900(Phase 1-2) \u2192 BM+\uACBD\uB9E4(Phase 3) \u2192 CBAM \uC5F0\uB3D9 \uC644\uC804 \uC720\uC0C1\uD654(Phase 4). \uAC00\uC7A5 \uC131\uC219\uD55C \uC81C\uB3C4\uB85C 2034\uB144\uAE4C\uC9C0 CBAM \uBD80\uBB38\uC5D0\uC11C 100% \uC720\uC0C1 \uD560\uB2F9 \uB3C4\uB2EC.',
-    '<strong>\uD55C\uAD6D</strong>: Phase 1\uC5D0\uC11C 100% \uACFC\uAC70\uBC30\uCD9C\uB7C9 \uAE30\uC900\uC73C\uB85C \uC2DC\uC791, Phase 2\uC5D0\uC11C \uC77C\uBD80 \uBD80\uBB38\uC5D0 BM \uB3C4\uC785, Phase 3\uC5D0\uC11C 90% \uBB34\uC0C1/10% \uACBD\uB9E4. \uC644\uB9CC\uD558\uC9C0\uB9CC \uAFB8\uC900\uD55C \uC804\uD658.',
-    '<strong>\uC911\uAD6D</strong>: \uCCAB\uB0A0\uBD80\uD130 \uBC30\uCD9C\uAC15\uB3C4 \uAE30\uBC18 BM. 100% \uBB34\uC0C1 \uD560\uB2F9. \uACBD\uB9E4 \uBBF8\uB3C4\uC785. 2025\uB144 \uC804\uB825\uC5D0\uC11C 4\uAC1C \uBD80\uBB38(\uCCA0\uAC15\u00B7\uC2DC\uBA58\uD2B8\u00B7\uC54C\uB8E8\uBBF8\uB284)\uC73C\uB85C \uD655\uB300.',
-    '<strong>\uC77C\uBCF8</strong>: GX\uB9AC\uADF8 \uC790\uC8FC \uBAA9\uD45C(2023). GX-ETS Phase 2(2026)\uC5D0\uC11C \uC758\uBB34\uC801 \uC0C1\uD55C \uB3C4\uC785 \uAC00\uB2A5. Phase 3(2033)\uBD80\uD130 \uACBD\uB9E4 \uACC4\uD68D.'
+    '<strong>EU</strong>: 과거배출량 기준(Phase 1-2) → BM+경매(Phase 3-4). CBAM 업종의 무상할당은 2026년부터 단계적으로 줄어 2034년에 끝날 예정. 가장 성숙한 제도.',
+    '<strong>한국</strong>: Phase 1은 100% 무상(대부분 과거배출량 기준), Phase 2에서 BM 확대, Phase 3의 경매율은 10%. Phase 4(2026~30년)는 탄소누출 비우려업종 15%, 발전은 2030년 50%로. 완만하지만 꾸준한 전환.',
+    '<strong>중국</strong>: 발전은 첫날부터 생산량당 BM. 2025년 철강·시멘트·알루미늄을 더해 4개 업종으로 확대(배출집약도 계수로 할당). 100% 무상 할당. 경매 미도입.',
+    '<strong>일본</strong>: GX리그 자주 목표(2023~25년도). GX-ETS는 2026년도부터 의무 제도로, BM과 과거배출량 기준의 무상할당. 총량 상한은 정하지 않음. 발전 부문 경매는 2033년도부터 계획.'
   ],
   zh: [
-    '<strong>EU</strong>: \u5386\u53F2\u6392\u653E\u6CD5(Phase 1-2) \u2192 BM+\u62CD\u5356(Phase 3) \u2192 CBAM\u6302\u94A9\u5168\u9762\u6709\u507F\u5316(Phase 4)\u3002\u6700\u6210\u719F\u7684\u5236\u5EA6\uFF0C2034\u5E74\u524DCBAM\u90E8\u95E8\u8FBE\u5230100%\u6709\u507F\u5206\u914D\u3002',
-    '<strong>\u97E9\u56FD</strong>: Phase 1\u4EE5100%\u5386\u53F2\u6392\u653E\u6CD5\u8D77\u6B65\uFF0CPhase 2\u5F15\u5165\u90E8\u5206\u90E8\u95E8BM\uFF0CPhase 3\u8FBE\u523090%\u514D\u8D39/10%\u62CD\u5356\u3002\u6E10\u8FDB\u4F46\u7A33\u6B65\u8F6C\u578B\u3002',
-    '<strong>\u4E2D\u56FD</strong>: \u4ECE\u7B2C\u4E00\u5929\u8D77\u5C31\u91C7\u7528\u5F3A\u5EA6\u57FA\u51C6\u503C\u6CD5\u3002100%\u514D\u8D39\u5206\u914D\u3002\u5C1A\u65E0\u62CD\u5356\u673A\u5236\u30022025\u5E74\u4ECE\u7535\u529B\u6269\u5C55\u81F34\u4E2A\u90E8\u95E8\uFF08\u94A2\u94C1\u00B7\u6C34\u6CE5\u00B7\u94DD\u51B6\u70BC\uFF09\u3002',
-    '<strong>\u65E5\u672C</strong>: GX\u8054\u76DF\u81EA\u4E3B\u76EE\u6807(2023)\u3002GX-ETS Phase 2(2026)\u53EF\u80FD\u5F15\u5165\u5F3A\u5236\u4E0A\u9650\u3002Phase 3(2033)\u8D77\u8BA1\u5212\u62CD\u5356\u3002'
+    '<strong>EU</strong>: 历史排放法(Phase 1-2) → BM+拍卖(Phase 3-4)。CBAM行业的免费配额自2026年起逐步削减，计划2034年结束。最成熟的制度。',
+    '<strong>韩国</strong>: Phase 1为100%免费（以历史排放法为主），Phase 2扩大BM，Phase 3拍卖比例10%。Phase 4（2026—30年）对非碳泄漏风险行业拍卖15%，发电2030年升至50%。渐进但稳步转型。',
+    '<strong>中国</strong>: 发电行业从第一天起就按产出基准分配。2025年纳入钢铁、水泥、铝冶炼，扩展至4个行业（按强度系数分配）。100%免费分配。尚无拍卖。',
+    '<strong>日本</strong>: GX联盟自主目标（2023—25财年）。GX-ETS自2026财年起为强制制度，按基准法和历史排放法免费分配，不设总量上限。计划自2033财年起对发电行业实施拍卖。'
   ]
 };
 
@@ -73,7 +74,7 @@ function renderGantt() {
     hovertemplate: `<b>${countryName(p.country)} \u2014 ${phaseName(p.phase)}</b><br>${p.start}-${p.end}<br>Method: ${p.method}` +
       (p.free !== null ? `<br>Free: ${p.free}% / Auction: ${p.auction}%` : '') + '<extra></extra>',
     text: phaseName(p.phase),
-    textposition: 'inside',
+    textposition: 'inside', insidetextanchor: 'start',
     textfont: { color: '#fff', size: 13 },
     showlegend: false
   }));
@@ -96,25 +97,37 @@ function renderGantt() {
 }
 
 // === ALLOCATION METHOD STACKED BAR ===
+// <footnote>
+const METHOD_FOOTNOTE = {"en": "Approximate shares. For the EU, shares are of all allowances. For Korea, the auction share is the rate for sectors subject to auctions (about 3% of all allowances in 2025 and about 11% over 2026-30), and the free part is split by the benchmark share reported by ICAP. Japan has not published its split between benchmarks and grandfathering, so it is drawn half and half.", "ja": "割合はおおよそ。EUは枠の全体に対する割合。韓国の競売は、対象の業種に掛かる率（枠の全体では2025年に約3%、2026〜30年に約11%）で、無償の分はICAPが示すBMの割合で分けている。日本はBMと過去排出量基準の内訳が公表されていないため、半々で描いている。", "ko": "비율은 대략적인 값. EU는 배출권 전체에 대한 비율. 한국의 경매는 대상 업종에 적용되는 비율(배출권 전체로는 2025년 약 3%, 2026~30년 약 11%)이며, 무상 부분은 ICAP이 제시한 BM 비율로 나눔. 일본은 BM과 과거배출량 기준의 내역이 공표되지 않아 반반으로 그림.", "zh": "比例为近似值。欧盟为占全部配额的比例。韩国的拍卖为适用行业的比例（占配额总量的比例2025年约3%，2026—30年约11%），免费部分按ICAP公布的基准法比例划分。日本未公布基准法与历史排放法的构成，故按各半绘制。"};
+function renderMethodFootnote() {
+  const el = document.getElementById('method-footnote');
+  const text = METHOD_FOOTNOTE[getLang()] || METHOD_FOOTNOTE.en || '';
+  el.textContent = text;
+  el.hidden = !text;
+}
+// </footnote>
+
 function renderMethodChart() {
   if (!METHOD_MIX) return;
   const periods = METHOD_MIX;
+  const names = periods.map(p => p.label.replace(/\n/g, '<br>'));
   const traces = [
-    { name: t('grandfatheringGF'), x: periods.map(p => p.label), y: periods.map(p => p.gf), type: 'bar', marker: { color: '#3182ce' } },
-    { name: t('benchmarkBM'), x: periods.map(p => p.label), y: periods.map(p => p.bm), type: 'bar', marker: { color: '#48bb78' } },
-    { name: t('auction'), x: periods.map(p => p.label), y: periods.map(p => p.auction), type: 'bar', marker: { color: '#ed8936' } },
+    { name: t('grandfatheringGF'), x: names, y: periods.map(p => p.gf), type: 'bar', marker: { color: '#3182ce' } },
+    { name: t('benchmarkBM'), x: names, y: periods.map(p => p.bm), type: 'bar', marker: { color: '#48bb78' } },
+    { name: t('auction'), x: names, y: periods.map(p => p.auction), type: 'bar', marker: { color: '#ed8936' } },
   ];
 
   const layout = darkLayout(t('chartMethod'), {
     barmode: 'stack',
     yaxis: { title: '%', range: [0, 105], gridcolor: THEME.border, tickfont: { color: THEME.muted } },
-    xaxis: { tickfont: { color: THEME.muted, size: 12 } },
+    xaxis: { type: 'category', tickfont: { color: THEME.muted, size: 12 } },
     legend: { orientation: 'h', y: -0.2, font: { color: THEME.muted, size: 13 } },
     height: 420,
     margin: { l: 50, r: 30, t: 40, b: 70 }
   });
 
   Plotly.newPlot('method-chart', traces, layout, plotlyConfig);
+  renderMethodFootnote();
 }
 
 renderAnalysis();

@@ -55,17 +55,17 @@
       "phase": "Phase 4",
       "period": "2026-2030",
       "restriction": {
-        "en": "TBD (Strengthened)",
-        "ja": "未定（強化予定）",
-        "ko": "미정 (강화 예정)",
-        "zh": "待定（强化）"
+        "en": "Net Sales Based (NS × 6-10)",
+        "ja": "純売渡量基準（NS × 6〜10）",
+        "ko": "순매도량 기준 (NS × 6~10)",
+        "zh": "净卖出量基准（NS × 6—10）"
       },
-      "free_pct": 80,
-      "auction_pct": 20,
+      "free_pct": 85,
+      "auction_pct": 15,
       "avg_price_krw": null,
       "avg_price_usd": null,
       "total_volume_mt": null,
-      "entities": 700,
+      "entities": 772,
       "bm_sectors": 15
     }
   ],
@@ -134,10 +134,10 @@
         "zh": "2008年以来无限制"
       },
       "borrowing": {
-        "en": "Not allowed",
-        "ja": "禁止",
-        "ko": "불허",
-        "zh": "不允许"
+        "en": "Not allowed across phases",
+        "ja": "期をまたぐ借入は不可",
+        "ko": "계획기간을 넘는 차입 불가",
+        "zh": "不允许跨阶段借入"
       },
       "offset": {
         "en": "Not allowed (Phase 4)",
@@ -150,9 +150,7 @@
         "ja": "MSR（市場安定化リザーブ）",
         "ko": "MSR (시장안정화준비금)",
         "zh": "MSR（市场稳定储备）"
-      },
-      "price_usd": 79,
-      "strictness": 20
+      }
     },
     "Korea": {
       "banking": {
@@ -162,16 +160,16 @@
         "zh": "净卖出量基准"
       },
       "banking_detail": {
-        "en": "NS × 5 (from June 2025; was ×3)",
-        "ja": "NS × 5（2025年6月〜、旧×3）",
-        "ko": "NS × 5 (2025년 6월~, 구 ×3)",
-        "zh": "NS × 5（2025年6月起，原×3）"
+        "en": "NS × 6 for 2026, rising each year to NS × 10 for 2030",
+        "ja": "2026年分は NS × 6。毎年上がり、2030年分は NS × 10",
+        "ko": "2026년분은 NS × 6. 매년 올라 2030년분은 NS × 10",
+        "zh": "2026年度为 NS × 6，逐年提高，2030年度为 NS × 10"
       },
       "borrowing": {
-        "en": "10% of allocation",
-        "ja": "割当量の10%",
-        "ko": "할당량의 10%",
-        "zh": "配额的10%"
+        "en": "Limited, within the phase (none in the final year)",
+        "ja": "期の中だけ・上限あり（最終年は不可）",
+        "ko": "계획기간 내에서 제한적 (마지막 해는 불가)",
+        "zh": "仅限本期内，有上限（最后一年不可）"
       },
       "offset": {
         "en": "5% (domestic KOC only)",
@@ -184,28 +182,26 @@
         "ja": "K-MSR（フェーズ4）",
         "ko": "K-MSR (4차 계획기간)",
         "zh": "K-MSR（第四阶段）"
-      },
-      "price_usd": 8,
-      "strictness": 50
+      }
     },
     "China": {
       "banking": {
-        "en": "Trade-Linked",
-        "ja": "取引連動型",
-        "ko": "거래연동형",
-        "zh": "交易联动型"
+        "en": "Allowed (2025+ allowances)",
+        "ja": "可（2025年度以降の枠）",
+        "ko": "허용 (2025년도 이후 배출권)",
+        "zh": "允许（2025年度起的配额）"
       },
       "banking_detail": {
-        "en": "Base 100K + NS × 1.5 (2024-2025)",
-        "ja": "基礎10万 + NS × 1.5（2024-2025）",
-        "ko": "기초 10만 + NS × 1.5 (2024-2025)",
-        "zh": "基础10万 + NS × 1.5（2024-2025）"
+        "en": "2019-24 allowances: one-time conversion (base + NS × 1.5), closed June 2026",
+        "ja": "2019〜2024年度の枠は1回限りの転換（基礎量 + NS × 1.5）、2026年6月に締切",
+        "ko": "2019~2024년도 배출권은 1회 한정 전환 (기초량 + NS × 1.5), 2026년 6월 마감",
+        "zh": "2019—2024年度配额一次性结转（基础结转量 + NS × 1.5），2026年6月截止"
       },
       "borrowing": {
-        "en": "Abolished since 2023 (was allowed 2021-2022)",
-        "ja": "2023年に廃止（2021-2022年は許可）",
-        "ko": "2023년 폐지 (2021-2022년 허용)",
-        "zh": "2023年废除（2021-2022年曾允许）"
+        "en": "Not allowed for 2023-24; not specified in the 2025-26 plan (limited use for 2021-22)",
+        "ja": "2023・2024年度は不可。2025・2026年度の割当計画には明記なし（2021・2022年度は条件付きで可）",
+        "ko": "2023·2024년도 불허. 2025·2026년도 할당방안에는 명시 없음 (2021·2022년도는 조건부 허용)",
+        "zh": "2023、2024年度不可预支；2025、2026年度方案未明确（2021、2022年度有条件允许）"
       },
       "offset": {
         "en": "5% (CCER, relaunched 2024)",
@@ -214,32 +210,30 @@
         "zh": "5%（CCER，2024年重启）"
       },
       "stabilization": {
-        "en": "Gov adjusts allocation ±20%",
-        "ja": "政府が配分量を±20%調整",
-        "ko": "정부가 할당량 ±20% 조정",
-        "zh": "政府调整配额±20%"
-      },
-      "price_usd": 11,
-      "strictness": 70
+        "en": "Daily price limits; an allowance reserve is planned",
+        "ja": "値幅制限。枠の備蓄の仕組みは予定",
+        "ko": "가격 등락폭 제한. 배출권 비축 제도는 예정",
+        "zh": "价格涨跌幅限制；配额储备机制待建立"
+      }
     },
     "Japan": {
       "banking": {
-        "en": "Unlimited",
-        "ja": "無制限",
-        "ko": "무제한",
-        "zh": "无限制"
+        "en": "Allowed (rules under review)",
+        "ja": "可（決まりは検討中）",
+        "ko": "허용 (규칙 검토 중)",
+        "zh": "允许（规则研究中）"
       },
       "banking_detail": {
-        "en": "Indefinite carryover (Phase 2, 2026~)",
-        "ja": "無期限繰越（Phase 2、2026年〜）",
-        "ko": "무기한 이월 (2차, 2026년~)",
-        "zh": "无期限结转（第二阶段，2026~）"
+        "en": "Surplus can move to the next year (FY2026~)",
+        "ja": "余った枠は翌年度に繰越可（2026年度〜）",
+        "ko": "남은 배출권은 다음 연도로 이월 가능 (2026년도~)",
+        "zh": "剩余配额可结转至下一年度（2026财年起）"
       },
       "borrowing": {
-        "en": "Not allowed",
-        "ja": "不許可",
-        "ko": "불허",
-        "zh": "不允许"
+        "en": "Not allowed (ICAP)",
+        "ja": "不許可（ICAP）",
+        "ko": "불허 (ICAP)",
+        "zh": "不允许（ICAP）"
       },
       "offset": {
         "en": "J-Credit / JCM",
@@ -248,21 +242,19 @@
         "zh": "J-Credit / JCM（联合抵免机制）"
       },
       "stabilization": {
-        "en": "Price floor & ceiling (from 2026)",
-        "ja": "価格上下限制度（2026年〜）",
-        "ko": "가격 상하한제 (2026년~)",
-        "zh": "价格上下限制度（2026年起）"
-      },
-      "price_usd": 0,
-      "strictness": 15
+        "en": "Price floor & ceiling (¥1,700-4,300/t, FY2026)",
+        "ja": "価格の上下限（1,700〜4,300円/t・2026年度）",
+        "ko": "가격 상하한 (1,700~4,300엔/t, 2026년도)",
+        "zh": "价格上下限（1,700—4,300日元/吨，2026财年）"
+      }
     }
   },
   "simulator": {
     "korea": {
-      "year1_multiplier": 5,
-      "year1_min": 75000,
-      "year2_multiplier": 5,
-      "year2_min": 50000
+      "year1_multiplier": 6,
+      "year1_min": 0,
+      "year2_multiplier": 7,
+      "year2_min": 0
     },
     "china": {
       "base": 100000,
